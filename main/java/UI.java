@@ -13,7 +13,12 @@ public class UI {
         System.out.println("Enter a restaurant name: ");
         String name = scanner.nextLine().trim();
         Optional<Inspection> inspection = processor.getInspectionForRestaurant(name.toUpperCase());
-        System.out.println(inspection.get());
+
+        if (inspection.isPresent()) {
+            System.out.println(inspection.get());
+        } else {
+            System.out.println("No data found");
+        }
     }
 
     public void doRestaurantInfo(Scanner scanner){
@@ -33,7 +38,12 @@ public class UI {
         System.out.println("Enter a neighborhood name: ");
         String name = scanner.nextLine().trim();
         List<RestaurantSummary> list = processor.getRestaurantsInNeighborhood(name);
-        list.forEach(r -> System.out.println(r));
+
+        if (list.isEmpty()) {
+            System.out.println("No data found");
+        } else {
+            list.forEach(r -> System.out.println(r));
+        }
     }
 
     public void showMenu(){
@@ -46,7 +56,16 @@ public class UI {
         while (true){
             showMenu();
             System.out.println("Hello! Please select an option: ");
-            int option = Integer.parseInt(scanner.nextLine().trim());
+
+            int option;
+
+            try {
+                option = Integer.parseInt(scanner.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid selection");
+                continue;
+            }
+
             if (option == 1){
                 doInspectionForRestaurant(scanner);
             } else if (option == 2){
@@ -55,6 +74,8 @@ public class UI {
                 doRestaurantsInNeighborhood(scanner);
             } else if (option == 0){
                 break;
+            } else {
+                System.out.println("Invalid selection");
             }
         }
 
