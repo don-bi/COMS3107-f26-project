@@ -3,6 +3,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+import restaurant.processor.RestaurantProcessor;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class GetInspectionTest {

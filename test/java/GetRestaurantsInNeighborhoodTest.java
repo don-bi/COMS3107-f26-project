@@ -3,6 +3,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+
+import restaurant.processor.RestaurantProcessor;
 import java.util.Optional;
 
 class GetRestaurantsInNeighborhoodTest {
