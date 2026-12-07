@@ -1,3 +1,5 @@
+package restaurant.data;
+
 import restaurant.common.ZipCode;
 
 import java.io.File;

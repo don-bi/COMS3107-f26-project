@@ -1,3 +1,5 @@
+package restaurant.data;
+
 import restaurant.common.Inspection;
 
 import java.io.File;

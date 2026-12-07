@@ -1,3 +1,7 @@
+import restaurant.data.InspectionReader;
+import restaurant.data.RatingReader;
+import restaurant.data.ZipCodeReader;
+
 public class Main {
     public static void main(String[] args){
         InspectionReader ir = new InspectionReader("inspections.csv");

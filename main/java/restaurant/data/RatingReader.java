@@ -1,3 +1,5 @@
+package restaurant.data;
+
 import restaurant.common.Rating;
 
 import java.io.File;
