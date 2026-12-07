@@ -24,8 +24,8 @@ public class UI {
     public void doRestaurantInfo(Scanner scanner){
         System.out.println("Enter a restaurant name: ");
         String name = scanner.nextLine().trim();
-        Optional<RestaurantSummary> summary = processor.getRestaurantInfo(name);
-        System.out.println(summary.get());
+        Optional<RestaurantSummary> summary = name.isBlank() ? Optional.empty() : processor.getRestaurantInfo(name);
+        System.out.println(summary.map(RestaurantSummary::toString).orElse("No data found"));
     }
 
     public void doRestaurantsInNeighborhood(Scanner scanner){
