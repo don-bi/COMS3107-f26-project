@@ -5,6 +5,7 @@ import restaurant.common.ZipCode;
 import restaurant.data.InspectionReader;
 import restaurant.data.RatingReader;
 import restaurant.data.ZipCodeReader;
+import restaurant.processor.RestaurantProcessor;
 
 import java.util.Arrays;
 import java.util.Collections;

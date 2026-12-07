@@ -1,3 +1,5 @@
+package restaurant.processor;
+
 import restaurant.common.Inspection;
 import restaurant.common.Rating;
 import restaurant.common.RestaurantSummary;
