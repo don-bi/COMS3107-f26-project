@@ -1,3 +1,6 @@
+import restaurant.common.Inspection;
+import restaurant.common.RestaurantSummary;
+
 import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;

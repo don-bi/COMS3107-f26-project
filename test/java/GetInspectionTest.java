@@ -1,3 +1,7 @@
+import restaurant.common.Inspection;
+import restaurant.common.Rating;
+import restaurant.common.ZipCode;
+
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
