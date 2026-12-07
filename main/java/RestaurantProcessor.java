@@ -24,9 +24,21 @@ public class RestaurantProcessor {
 
     public Optional<Inspection> getInspectionForRestaurant(String dba) {
         requireNonBlank(dba, "Restaurant name");
+        String name = dba.strip();
         for (Inspection inspection : inspections) {
-            if (sameText(inspection.restaurant, dba)) {
+            if (inspection.restaurant != null && name.equalsIgnoreCase(inspection.restaurant.strip())) {
                 return Optional.of(inspection);
+            }
+        }
+        return Optional.empty();
+    }
+
+    public Optional<RestaurantSummary> getRestaurantInfo(String dba) {
+        requireNonBlank(dba, "Restaurant name");
+        String name = dba.strip();
+        for (Rating rating : ratings) {
+            if (rating.restaurant != null && name.equalsIgnoreCase(rating.restaurant.strip())) {
+                return Optional.of(buildSummary(rating));
             }
         }
         return Optional.empty();
