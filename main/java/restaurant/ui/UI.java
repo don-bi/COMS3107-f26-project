@@ -18,7 +18,7 @@ public class UI {
     public void doInspectionForRestaurant(Scanner scanner){
         System.out.println("Enter a restaurant name: ");
         String name = scanner.nextLine().trim();
-        Optional<Inspection> inspection = processor.getInspectionForRestaurant(name.toUpperCase());
+        Optional<Inspection> inspection = name.isBlank() ? Optional.empty() : processor.getInspectionForRestaurant(name);
 
         if (inspection.isPresent()) {
             System.out.println(inspection.get());
@@ -37,7 +37,7 @@ public class UI {
     public void doRestaurantsInNeighborhood(Scanner scanner){
         System.out.println("Enter a neighborhood name: ");
         String name = scanner.nextLine().trim();
-        List<RestaurantSummary> list = processor.getRestaurantsInNeighborhood(name);
+        List<RestaurantSummary> list = name.isBlank() ? List.of() : processor.getRestaurantsInNeighborhood(name);
 
         if (list.isEmpty()) {
             System.out.println("No data found");
@@ -57,25 +57,12 @@ public class UI {
             showMenu();
             System.out.println("Hello! Please select an option: ");
 
-            int option;
-
-            try {
-                option = Integer.parseInt(scanner.nextLine().trim());
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid selection");
-                continue;
-            }
-
-            if (option == 1){
-                doInspectionForRestaurant(scanner);
-            } else if (option == 2){
-                doRestaurantInfo(scanner);
-            } else if (option == 3){
-                doRestaurantsInNeighborhood(scanner);
-            } else if (option == 0){
-                break;
-            } else {
-                System.out.println("Invalid selection");
+            switch (scanner.nextLine().trim()) {
+                case "1" -> doInspectionForRestaurant(scanner);
+                case "2" -> doRestaurantInfo(scanner);
+                case "3" -> doRestaurantsInNeighborhood(scanner);
+                case "0" -> { return; }
+                default -> System.out.println("Invalid selection");
             }
         }
 
