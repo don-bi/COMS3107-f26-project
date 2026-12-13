@@ -23,7 +23,7 @@ public class RatingReader {
         try (Scanner scanner = new Scanner(new File(filename))) {
 
             String header = scanner.nextLine();
-            String[] tok = header.split(",");
+            String[] tok = InspectionReader.splitCsvLine(header, 0);
 
             int restaurantIndex = -1;
             int zipIndex = -1;
@@ -32,15 +32,15 @@ public class RatingReader {
             int priceLevelIndex = -1;
 
             for (int i = 0; i < tok.length; i++) {
-                if (tok[i].trim().equals("DBA")) {
+                if (tok[i].equals("DBA")) {
                     restaurantIndex = i;
-                } else if (tok[i].trim().equals("ZIPCODE")) {
+                } else if (tok[i].equals("ZIPCODE")) {
                     zipIndex = i;
-                } else if (tok[i].trim().equals("CUISINE DESCRIPTION")) {
+                } else if (tok[i].equals("CUISINE DESCRIPTION")) {
                     cuisineIndex = i;
-                } else if (tok[i].trim().equals("RATING")) {
+                } else if (tok[i].equals("RATING")) {
                     ratingIndex = i;
-                } else if (tok[i].trim().equals("PRICE LEVEL")) {
+                } else if (tok[i].equals("PRICE LEVEL")) {
                     priceLevelIndex = i;
                 }
             }
@@ -51,18 +51,18 @@ public class RatingReader {
 
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
-                tok = line.split(",");
+                tok = InspectionReader.splitCsvLine(line, 0);
                 if (tok.length <= restaurantIndex || tok.length <= zipIndex || tok.length <= cuisineIndex ||
                         tok.length <= ratingIndex || tok.length <= priceLevelIndex) {
                     continue;
                 }
 
                 Rating r = new Rating();
-                r.restaurant = tok[restaurantIndex].trim();
-                r.zip = tok[zipIndex].trim();
-                r.cuisine = tok[cuisineIndex].trim();
-                r.rating = tok[ratingIndex].trim();
-                r.priceLevel = tok[priceLevelIndex].trim();
+                r.restaurant = tok[restaurantIndex];
+                r.zip = tok[zipIndex];
+                r.cuisine = tok[cuisineIndex];
+                r.rating = tok[ratingIndex];
+                r.priceLevel = tok[priceLevelIndex];
 
                 ratings.add(r);
             }
