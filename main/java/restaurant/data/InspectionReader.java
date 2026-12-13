@@ -23,7 +23,7 @@ public class InspectionReader {
         try (Scanner scanner = new Scanner(new File(filename))) {
 
             String header = scanner.nextLine();
-            String[] tok = splitCsvLine(header);
+            String[] tok = splitCsvLine(header, -1);
 
             int restaurantIndex = -1;
             int boroughIndex = -1;
@@ -64,7 +64,7 @@ public class InspectionReader {
 
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
-                tok = splitCsvLine(line);
+                tok = splitCsvLine(line, -1);
 
                 if (tok.length <= restaurantIndex || tok.length <= boroughIndex || tok.length <= streetIndex || tok.length <= zipIndex ||
                         tok.length <= violationIndex || tok.length <= flagIndex || tok.length <= scoreIndex ||
@@ -95,10 +95,10 @@ public class InspectionReader {
     }
 
     // Splits on commas that are not inside double quotes (violation descriptions often contain commas).
-    // The -1 limit keeps trailing empty fields (e.g. a blank grade or grade date).
+    // Use -1 to keep trailing empty fields, or 0 to drop them.
     // Each field is trimmed and has its surrounding quotes removed.
-    private static String[] splitCsvLine(String line) {
-        String[] parts = line.split(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)", -1);
+    static String[] splitCsvLine(String line, int limit) {
+        String[] parts = line.split(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)", limit);
         for (int i = 0; i < parts.length; i++) {
             String p = parts[i].trim();
             if (p.length() >= 2 && p.startsWith("\"") && p.endsWith("\"")) {
