@@ -86,6 +86,36 @@ public class RestaurantProcessor {
         return results;
     }
 
+    public List<RestaurantSummary> getRestaurantsByNeighborhoodAndCuisine(String neighborhood, String cuisine) {
+        requireNonBlank(cuisine, "Cuisine");
+        return getRestaurantsInNeighborhood(neighborhood).stream()
+                .filter(restaurant -> sameText(restaurant.cuisine, cuisine))
+                .toList();
+    }
+
+    public Map<String, List<RestaurantSummary>> getRestaurantsByCuisine(String cuisine) {
+        requireNonBlank(cuisine, "Cuisine");
+
+        Map<String, String> neighborhoodByZip = new HashMap<>();
+        for (ZipCode zipCode : zipCodes) {
+            neighborhoodByZip.putIfAbsent(zipCode.zip.trim(), zipCode.neighborhood.trim());
+        }
+
+        Map<String, List<RestaurantSummary>> results = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        for (Rating rating : ratings) {
+            if (sameText(rating.cuisine, cuisine)) {
+                String zip = rating.zip == null ? "" : rating.zip.trim();
+                String neighborhood = neighborhoodByZip.getOrDefault(zip, "Unknown neighborhood");
+                results.computeIfAbsent(neighborhood, key -> new ArrayList<>()).add(buildSummary(rating));
+            }
+        }
+
+        for (List<RestaurantSummary> restaurants : results.values()) {
+            restaurants.sort(Comparator.comparing(r -> r.restaurant, String.CASE_INSENSITIVE_ORDER));
+        }
+        return results;
+    }
+
     public Optional<Inspection> getInspectionForRestaurant(String dba) {
         requireNonBlank(dba, "Restaurant name");
         String name = dba.strip();
